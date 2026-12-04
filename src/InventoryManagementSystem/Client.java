@@ -22,9 +22,9 @@ public class Client {
         Item item = new Item("1","Pen",10.0,5);
         Item item1 = new Item("2","Calender",15.0, 3);
 
-        Electronics electronics = new Electronics("3","iPad",100,7,3);
+        Electronics electronics = new Electronics("3","iPad",1002,7,3);
         Book book = new Book("4","Clean Code",30,3,"ABC");
-        Clothing clothing =  new Clothing("5","Shirt",200.0,2,"L");
+        Clothing clothing =  new Clothing("5","Shirt",2000.0,2,"L");
 
 
         List<Item> items = new ArrayList<>();
@@ -144,6 +144,159 @@ public class Client {
 //        while(!priorityQueue.isEmpty()){
 //            System.out.println(priorityQueue.poll());
 //        }
+
+
+        // Streams task-1:
+        //  print id of each item using Streams
+        items
+                .stream()
+                .map((x) -> {
+                    return x.getId();
+                })
+                .forEach((x) -> {
+                    System.out.println(x);
+                });
+
+        // Streams task-2:
+        // print Name of each item using Streams
+        items
+                .stream()
+                .map((x) -> {
+                    return x.getName();
+                })
+                .forEach((x) -> {
+                    System.out.println(x);
+                });
+
+        // Streams task-3:
+        // Generate a list of lengths of the item names
+
+        List<Integer> lengthOfItemNames  = items
+                .stream()
+                .map((x) ->{
+                    return x.getName().length();
+                        })
+                .toList();
+
+        System.out.println(lengthOfItemNames);
+
+        // Streams task-4
+        // generate a list of prices of items in descending order
+        List<Double> pricesOfItems = items
+                .stream()
+                .map((x) ->{
+                    return x.getPrice();
+                })
+                .sorted((a, b) -> {
+                    if(b<a)
+                        return -1;
+                    else
+                        return 1;
+                })
+                .toList();
+
+        System.out.println(pricesOfItems);
+
+
+        // Streams task-5
+        // generate a list of quantity of items in ascending order
+        List<Integer> quantityOfItems = items
+                .stream()
+                .map((x) ->{
+                    return x.getQuantity();
+                })
+                .sorted()
+                .toList();
+
+        System.out.println(quantityOfItems);
+
+        // Streams task-6 : Perform following in a single stream pipeline
+        // Filter items with price >1000 and quantity>0
+        // Extract item names
+        // Remove duplicates
+        // Sort names alphabetically
+        // Limit to top 5 results
+        // Collect into list and print
+
+        List<String> names = items
+                .stream()
+                .filter((x) -> {
+                    return x.getPrice() > 1000 && x.getQuantity() > 0;
+                })
+                .map((x) ->{
+                    return x.getName();
+                })
+                .distinct()
+                .sorted()
+                .limit(5)
+                .toList();
+
+        System.out.println(names);
+
+
+        // Streams task-7:
+        // Reduce: aggregates the data in a single result
+        // Sum of prices
+        // below is the normal way
+        Double total = 0.0;
+        for(Item item3: items){
+            total += item3.getPrice();
+        }
+        System.out.println("Total price of the Items: " + total);
+
+        // using streams reduce method
+
+        Double totalValue = items
+                .stream()
+                .map((x) -> x.getPrice())
+                .reduce(0.0, (totalSum, price) -> {
+                    return totalSum + price;
+                });
+
+        System.out.println("Using Streams reduce method - Total price of the Items: " + totalValue);
+
+
+        // Streams task-8: Most expensive item: Price
+
+        Double expensiveItem = items
+                .stream()
+                .map((x) -> x.getPrice())
+                .reduce(Double.MIN_VALUE, (max_price, price) ->{
+                    return max_price > price ? max_price : price;
+                });
+
+        System.out.println("Expensive item with Price: " + expensiveItem);
+
+
+        // Streams task-9: Concatenate all the Item names together
+        // can we use reduce method here?
+
+        String str = items
+                .stream()
+                .map((x) -> x.getName())
+                .reduce("",(ans,input)->{
+                    return ans + "," + input;
+                });
+
+        System.out.println("Concatenated item names: " + str);
+
+
+        // or using Optional.
+        // Optional is used in such scenarios where data might be null
+        // it is clear-cut signal to the person using your value that my value can be null
+        // so please check isPresent  and use it
+
+        Optional<String> strnames = items
+                .stream()
+                .map((x) -> x.getName())
+                .reduce((ans,input)->{
+                    return ans + "," + input;
+                });
+        if(strnames.isPresent()){
+            System.out.println("Concatenated item names: " + strnames.get());
+        }
+
+
 
 
 
