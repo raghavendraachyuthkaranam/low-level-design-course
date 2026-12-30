@@ -47,6 +47,8 @@ public class Client {
                         .setPrice(500) // ready
                         .build(); // soldItemBuilder.build
 
+//        StringBuilder
+
 
 
     }
